@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TRENDORA – Shop the Trend, Feel the Vibe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f0eb;
+      --gold: #c9a84c;
+      --gold-light: #e8c96d;
+      --red: #d94f3b;
+      --grey: #1e1e1e;
+      --muted: #6b6b6b;
+      --border: rgba(201,168,76,0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Manrope', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom cursor */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform 0.1s ease;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: all 0.18s ease;
+      opacity: 0.6;
+    }
+
+    /* Noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-right { display: flex; gap: 16px; align-items: center; }
+    .nav-btn {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 10px 22px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .cart-icon { position: relative; cursor: none; }
+    .cart-icon svg { width: 22px; height: 22px; stroke: var(--white); fill: none; }
+    .cart-badge {
+      position: absolute;
+      top: -6px; right: -6px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 64px 80px 64px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-tag {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 7vw, 7.5rem);
+      line-height: 0.92;
+      letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-title .outline {
+      -webkit-text-stroke: 1.5px var(--white);
+      color: transparent;
+    }
+    .hero-title .gold { color: var(--gold); }
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(245,240,235,0.6);
+      max-width: 400px;
+      font-weight: 400;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.7s forwards;
+    }
+    .hero-sub strong { color: var(--gold); font-weight: 700; }
+    .hero-actions {
+      margin-top: 40px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.9s forwards;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      padding: 16px 36px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--white);
+      transform: translateX(-101%);
+      transition: transform 0.3s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+    .btn-secondary {
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .btn-secondary:hover { opacity: 1; }
+    .btn-secondary::after { content: '→'; font-size: 1rem; }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-visual {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1206 0%, #0f0f0f 50%, #1a0a06 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .hero-circle {
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      position: absolute;
+      animation: spin 30s linear infinite;
+    }
+    .hero-circle-inner {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.15);
+      position: absolute;
+      animation: spin 20s linear infinite reverse;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hero-product-card {
+      background: rgba(30,20,5,0.8);
+      border: 1px solid var(--border);
+      padding: 28px;
+      width: 260px;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    .product-img-placeholder {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #2a1f0a, #1a1206);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+    .product-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .product-price { color: var(--gold); font-weight: 800; font-size: 1.1rem; }
+    .product-price .old { color: var(--muted); font-size: 0.8rem; text-decoration: line-through; margin-right: 8px; font-weight: 400; }
+
+    .hero-badge {
+      position: absolute;
+      top: 60px; right: 40px;
+      background: var(--red);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      writing-mode: vertical-rl;
+      animation: fadeUp 1s 1.2s forwards;
+      opacity: 0;
+    }
+    .hero-stats {
+      position: absolute;
+      bottom: 40px; left: 40px;
+      display: flex; gap: 32px;
+      opacity: 0;
+      animation: fadeUp 0.7s 1s forwards;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--gold);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      color: var(--black);
+      padding: 0 32px;
+    }
+    .marquee-item span { color: rgba(0,0,0,0.35); margin: 0 8px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 64px; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+    .section-title .outline {
+      -webkit-text-stroke: 1px var(--white);
+      color: transparent;
+    }
+
+    /* ── CATEGORIES ── */
+    .categories { background: var(--grey); }
+    .cat-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+    .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .cat-card {
+      border: 1px solid var(--border);
+      padding: 36px 24px;
+      text-align: center;
+      cursor: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      background: rgba(10,10,10,0.5);
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: translateY(101%);
+      transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .cat-card:hover::before { transform: translateY(0); }
+    .cat-card:hover .cat-icon,
+    .cat-card:hover .cat-name,
+    .cat-card:hover .cat-count { color: var(--black); }
+    .cat-icon { font-size: 2.8rem; margin-bottom: 16px; position: relative; z-index: 1; transition: color 0.3s; display: block; }
+    .cat-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; position: relative; z-index: 1; transition: color 0.3s; }
+    .cat-count { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 8px; position: relative; z-index: 1; transition: color 0.3s; }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--black); }
+    .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+    .filter-tabs { display: flex; gap: 8px; }
+    .filter-tab {
+      padding: 8px 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: none;
+      transition: all 0.2s;
+    }
+    .filter-tab.active, .filter-tab:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .product-card {
+      border: 1px solid var(--border);
+      background: var(--grey);
+      cursor: none;
+      transition: transform 0.3s ease, border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .product-img {
+      width: 100%;
+      height: 240px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: linear-gradient(135deg, #161209, #1a1206);
+      position: relative;
+      overflow: hidden;
+    }
+    .product-discount-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--red);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+    }
+    .product-new-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--gold);
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+    }
+    .product-actions {
+      position: absolute;
+      bottom: -50px;
+      left: 0; right: 0;
+      padding: 12px;
+      background: rgba(10,10,10,0.9);
+      display: flex; gap: 8px;
+      transition: bottom 0.3s ease;
+    }
+    .product-card:hover .product-actions { bottom: 0; }
+    .add-cart-btn {
+      flex: 1;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 10px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s;
+    }
+    .add-cart-btn:hover { background: var(--gold-light); }
+    .wishlist-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      cursor: none;
+      transition: all 0.2s;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+    .wishlist-btn:hover { border-color: var(--red); color: var(--red); }
+    .product-info { padding: 20px; }
+    .product-category { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .product-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; line-height: 1.4; }
+    .product-pricing { display: flex; align-items: center; gap: 12px; }
+    .price-current { color: var(--gold); font-weight: 800; font-size: 1.1rem; }
+    .price-old { color: var(--muted); font-size: 0.85rem; text-decoration: line-through; font-weight: 400; }
+    .product-stars { color: var(--gold); font-size: 0.75rem; margin-top: 8px; }
+    .product-stars span { color: var(--muted); font-size: 0.7rem; margin-left: 4px; }
+
+    /* ── DELIVERY ── */
+    .delivery {
+      background: var(--grey);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .delivery-left {
+      padding: 80px 64px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .delivery-right {
+      background: linear-gradient(135deg, #1a1206, #0f0c02);
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .delivery-right::before {
+      content: 'پاکستان';
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(201,168,76,0.06);
+      position: absolute;
+      text-align: center;
+      letter-spacing: -4px;
+      line-height: 1;
+    }
+    .city-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      position: relative; z-index: 1;
+    }
+    .city-pill {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: none;
+    }
+    .city-pill:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .delivery-features { margin-top: 40px; display: flex; flex-direction: column; gap: 20px; }
+    .delivery-feat {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: rgba(10,10,10,0.4);
+    }
+    .feat-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .feat-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+    .feat-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      background: var(--gold);
+      padding: 60px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .promo-left { flex: 1; }
+    .promo-tag {
+      font-size: 0.7rem; letter-spacing: 4px; text-transform: uppercase;
+      color: rgba(0,0,0,0.5); font-weight: 700; margin-bottom: 12px;
+    }
+    .promo-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      color: var(--black);
+      line-height: 0.95;
+      letter-spacing: 2px;
+    }
+    .promo-desc { color: rgba(0,0,0,0.6); margin-top: 16px; font-size: 0.95rem; line-height: 1.7; }
+    .btn-dark {
+      background: var(--black);
+      color: var(--gold);
+      padding: 16px 36px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      border: none;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .btn-dark:hover { background: #1a1a1a; }
+    .promo-timer { display: flex; gap: 16px; margin-top: 24px; }
+    .timer-block { text-align: center; background: rgba(0,0,0,0.1); padding: 12px 18px; min-width: 70px; }
+    .timer-num { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--black); line-height: 1; }
+    .timer-label { font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(0,0,0,0.5); font-weight: 700; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--black); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .testi-card {
+      border: 1px solid var(--border);
+      padding: 32px;
+      background: var(--grey);
+      position: relative;
+    }
+    .testi-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .testi-text { font-size: 0.9rem; line-height: 1.8; color: rgba(245,240,235,0.75); font-style: italic; margin-bottom: 24px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; font-weight: 700; color: var(--black);
+      border: 2px solid rgba(201,168,76,0.3);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+    }
+    .testi-name { font-weight: 700; font-size: 0.85rem; }
+    .testi-city { font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; margin-top: 2px; }
+    .testi-stars { color: var(--gold); font-size: 0.75rem; margin-top: 4px; }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--grey);
+      text-align: center;
+      padding: 100px 64px;
+    }
+    .newsletter .section-title { margin-bottom: 16px; }
+    .newsletter p { color: var(--muted); font-size: 0.95rem; margin-bottom: 40px; }
+    .newsletter-form {
+      display: flex; gap: 0;
+      max-width: 480px; margin: 0 auto;
+    }
+    .newsletter-input {
+      flex: 1;
+      background: var(--black);
+      border: 1px solid var(--border);
+      border-right: none;
+      color: var(--white);
+      padding: 16px 20px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .newsletter-input::placeholder { color: var(--muted); }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-btn {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 16px 28px;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .newsletter-btn:hover { background: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 64px 64px 32px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    .footer-brand .nav-logo { display: block; margin-bottom: 16px; font-size: 2.2rem; }
+    .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.8; max-width: 280px; }
+    .footer-social { display: flex; gap: 12px; margin-top: 24px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      cursor: none;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .social-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .footer-col h4 {
+      font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); font-weight: 700; margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { text-decoration: none; color: var(--muted); font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 28px; border-top: 1px solid var(--border);
+    }
+    .footer-copy { font-size: 0.75rem; color: var(--muted); }
+    .footer-copy span { color: var(--gold); }
+    .footer-payment { display: flex; gap: 8px; align-items: center; }
+    .payment-chip {
+      background: var(--grey);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 120px 24px 60px; }
+      .hero-right { display: none; }
+      section { padding: 60px 24px; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .delivery { grid-template-columns: 1fr; }
+      .delivery-left { padding: 60px 24px; }
+      .delivery-right { padding: 60px 24px; }
+      .promo-banner { flex-direction: column; padding: 48px 24px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">TREND<span>ORA</span></a>
+    <ul class="nav-links">
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#delivery">Delivery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="cart-icon">
+        <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <div class="cart-badge">3</div>
+      </div>
+      <button class="nav-btn">Order Now</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-left">
+      <div class="hero-tag">🇵🇰 Pakistan's #1 Trending Store</div>
+      <h1 class="hero-title">
+        SHOP<br>
+        THE <span class="gold">TREND.</span><br>
+        <span class="outline">FEEL</span><br>
+        THE VIBE.
+      </h1>
+      <p class="hero-sub">
+        Discover curated trending products delivered to <strong>every city in Pakistan</strong> — from Karachi to Gilgit. Fast, reliable & affordable.
+      </p>
+      <div class="hero-actions">
+        <a href="#products" class="btn-primary"><span>Explore Products</span></a>
+        <a href="#categories" class="btn-secondary">Browse Categories</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">50K+</div>
+          <div class="stat-label">Happy Customers</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">120+</div>
+          <div class="stat-label">Cities Covered</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Products</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-circle"></div>
+        <div class="hero-circle-inner"></div>
+        <div class="hero-product-card">
+          <div class="product-img-placeholder">👟</div>
+          <div class="product-name">URBAN STRIDE SNEAKERS</div>
+          <div class="product-price">
+            <span class="old">Rs. 5,500</span>
+            Rs. 3,299
+          </div>
+        </div>
+        <div class="hero-badge">SALE · 40% OFF · NEW IN</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="marquee-item">FREE DELIVERY ON ORDERS ABOVE RS. 2000 <span>✦</span></span>
+      <span class="marquee-item">DELIVERING TO ALL CITIES IN PAKISTAN <span>✦</span></span>
+      <span class="marquee-item">CASH ON DELIVERY AVAILABLE <span>✦</span></span>
+      <span class="marquee-item">UP TO 50% OFF ON TRENDING ITEMS <span>✦</span></span>
+      <span class="marquee-item">24/7 CUSTOMER SUPPORT <span>✦</span></span>
+      <span class="marquee-item">FREE DELIVERY ON ORDERS ABOVE RS. 2000 <span>✦</span></span>
+      <span class="marquee-item">DELIVERING TO ALL CITIES IN PAKISTAN <span>✦</span></span>
+      <span class="marquee-item">CASH ON DELIVERY AVAILABLE <span>✦</span></span>
+      <span class="marquee-item">UP TO 50% OFF ON TRENDING ITEMS <span>✦</span></span>
+      <span class="marquee-item">24/7 CUSTOMER SUPPORT <span>✦</span></span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="cat-header">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">SHOP BY <span class="outline">CATEGORY</span></h2>
+      </div>
+      <a href="#" class="btn-secondary" style="text-decoration:none; color:var(--muted); font-size:0.75rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; display:flex; align-items:center; gap:8px;">View All →</a>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card reveal">
+        <span class="cat-icon">👕</span>
+        <div class="cat-name">Fashion & Apparel</div>
+        <div class="cat-count">180+ Items</div>
+      </div>
+      <div class="cat-card reveal">
+        <span class="cat-icon">📱</span>
+        <div class="cat-name">Electronics</div>
+        <div class="cat-count">95+ Items</div>
+      </div>
+      <div class="cat-card reveal">
+        <span class="cat-icon">🏠</span>
+        <div class="cat-name">Home & Living</div>
+        <div class="cat-count">120+ Items</div>
+      </div>
+      <div class="cat-card reveal">
+        <span class="cat-icon">💄</span>
+        <div class="cat-name">Beauty & Care</div>
+        <div class="cat-count">75+ Items</div>
+      </div>
+      <div class="cat-card reveal">
+        <span class="cat-icon">👟</span>
+        <div class="cat-name">Footwear</div>
+        <div class="cat-count">60+ Items</div>
+      </div>
+      <div class="cat-card reveal">
+        <span class="cat-icon">🎒</span>
+        <div class="cat-name">Bags & Accessories</div>
+        <div class="cat-count">85+ Items</div>
+      </div>
+      <div class="cat-card reveal">
+        <span class="cat-icon">🏋️</span>
+        <div class="cat-name">Sports & Fitness</div>
+        <div class="cat-count">45+ Items</div>
+      </div>
+      <div class="cat-card reveal">
+        <span class="cat-icon">🧸</span>
+        <div class="cat-name">Kids & Toys</div>
+        <div class="cat-count">55+ Items</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="products-header">
+      <div>
+        <div class="section-label">Hand-Picked for You</div>
+        <h2 class="section-title">TRENDING <span class="outline">NOW</span></h2>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter(this)">All</button>
+        <button class="filter-tab" onclick="setFilter(this)">New In</button>
+        <button class="filter-tab" onclick="setFilter(this)">Sale</button>
+        <button class="filter-tab" onclick="setFilter(this)">Top Rated</button>
+      </div>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          🧥
+          <div class="product-discount-badge">-35%</div>
+          <div class="product-actions">
+            <button class="add-cart-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Fashion</div>
+          <div class="product-title">Premium Hoodie – Oversized Fit</div>
+          <div class="product-pricing">
+            <span class="price-current">Rs. 2,599</span>
+            <span class="price-old">Rs. 3,999</span>
+          </div>
+          <div class="product-stars">★★★★★ <span>(248 reviews)</span></div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          📱
+          <div class="product-new-badge">NEW</div>
+          <div class="product-actions">
+            <button class="add-cart-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Electronics</div>
+          <div class="product-title">Wireless Earbuds Pro – Active Noise Cancelling</div>
+          <div class="product-pricing">
+            <span class="price-current">Rs. 4,999</span>
+            <span class="price-old">Rs. 6,500</span>
+          </div>
+          <div class="product-stars">★★★★☆ <span>(183 reviews)</span></div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          👟
+          <div class="product-discount-badge">-40%</div>
+          <div class="product-actions">
+            <button class="add-cart-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Footwear</div>
+          <div class="product-title">Urban Stride Sneakers – Unisex</div>
+          <div class="product-pricing">
+            <span class="price-current">Rs. 3,299</span>
+            <span class="price-old">Rs. 5,500</span>
+          </div>
+          <div class="product-stars">★★★★★ <span>(521 reviews)</span></div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          🕯️
+          <div class="product-new-badge">NEW</div>
+          <div class="product-actions">
+            <button class="add-cart-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Home & Living</div>
+          <div class="product-title">Luxury Scented Candle Set – 3 Piece</div>
+          <div class="product-pricing">
+            <span class="price-current">Rs. 1,499</span>
+          </div>
+          <div class="product-stars">★★★★★ <span>(94 reviews)</span></div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          💄
+          <div class="product-discount-badge">-25%</div>
+          <div class="product-actions">
+            <button class="add-cart-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Beauty</div>
+          <div class="product-title">Glow Serum Kit – Vitamin C & Niacinamide</div>
+          <div class="product-pricing">
+            <span class="price-current">Rs. 1,899</span>
+            <span class="price-old">Rs. 2,499</span>
+          </div>
+          <div class="product-stars">★★★★☆ <span>(312 reviews)</span></div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          🎒
+          <div class="product-discount-badge">-30%</div>
+          <div class="product-actions">
+            <button class="add-cart-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Bags</div>
+          <div class="product-title">Mini Crossbody Bag – Vegan Leather</div>
+          <div class="product-pricing">
+            <span class="price-current">Rs. 2,199</span>
+            <span class="price-old">Rs. 3,100</span>
+          </div>
+          <div class="product-stars">★★★★★ <span>(177 reviews)</span></div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center; margin-top:48px;">
+      <a href="#" class="btn-primary"><span>Load More Products</span></a>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-banner">
+    <div class="promo-left">
+      <div class="promo-tag">⚡ Flash Sale – Limited Time</div>
+      <div class="promo-title">MEGA SUMMER<br>SALE IS<br>LIVE NOW!</div>
+      <p class="promo-desc">Up to 50% off on hundreds of trending products. Grab your favorites before stock runs out — delivered to your doorstep anywhere in Pakistan!</p>
+      <div class="promo-timer">
+        <div class="timer-block">
+          <div class="timer-num" id="hours">08</div>
+          <div class="timer-label">Hours</div>
+        </div>
+        <div class="timer-block">
+          <div class="timer-num" id="minutes">45</div>
+          <div class="timer-label">Mins</div>
+        </div>
+        <div class="timer-block">
+          <div class="timer-num" id="seconds">00</div>
+          <div class="timer-label">Secs</div>
+        </div>
+      </div>
+    </div>
+    <a href="#products" class="btn-dark">Shop the Sale →</a>
+  </div>
+
+  <!-- DELIVERY -->
+  <section class="delivery" id="delivery">
+    <div class="delivery-left">
+      <div class="section-label">Nationwide Coverage</div>
+      <h2 class="section-title">WE DELIVER <span class="outline">EVERYWHERE</span></h2>
+      <p style="color:var(--muted); margin:20px 0; font-size:0.95rem; line-height:1.8;">
+        From the bustling streets of Karachi to the serene valleys of Gilgit-Baltistan — TRENDORA reaches every corner of Pakistan. We do <strong style="color:var(--gold)">NOT</strong> ship internationally; we're 100% focused on serving Pakistan with love.
+      </p>
+      <div class="delivery-features">
+        <div class="delivery-feat reveal">
+          <div class="feat-icon">🚚</div>
+          <div>
+            <div class="feat-title">Fast Nationwide Delivery</div>
+            <div class="feat-desc">3–5 business days to major cities, 5–7 days to remote areas across all 4 provinces + AJK, FATA & GB.</div>
+          </div>
+        </div>
+        <div class="delivery-feat reveal">
+          <div class="feat-icon">💵</div>
+          <div>
+            <div class="feat-title">Cash on Delivery (COD)</div>
+            <div class="feat-desc">Pay when you receive your order. No advance payment stress — we trust you!</div>
+          </div>
+        </div>
+        <div class="delivery-feat reveal">
+          <div class="feat-icon">📦</div>
+          <div>
+            <div class="feat-title">Free Delivery Above Rs. 2,000</div>
+            <div class="feat-desc">Order more, pay less. Free shipping on all orders exceeding Rs. 2,000 anywhere in Pakistan.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="delivery-right">
+      <div>
+        <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:20px; text-align:center;">We Cover All Major Cities</p>
+        <div class="city-grid">
+          <div class="city-pill">Karachi</div>
+          <div class="city-pill">Lahore</div>
+          <div class="city-pill">Islamabad</div>
+          <div class="city-pill">Rawalpindi</div>
+          <div class="city-pill">Faisalabad</div>
+          <div class="city-pill">Multan</div>
+          <div class="city-pill">Peshawar</div>
+          <div class="city-pill">Quetta</div>
+          <div class="city-pill">Sialkot</div>
+          <div class="city-pill">Gujranwala</div>
+          <div class="city-pill">Hyderabad</div>
+          <div class="city-pill">Sukkur</div>
+          <div class="city-pill">Abbottabad</div>
+          <div class="city-pill">Murree</div>
+          <div class="city-pill">Gilgit</div>
+          <div class="city-pill">Skardu</div>
+          <div class="city-pill">Bahawalpur</div>
+          <div class="city-pill">Mardan</div>
+          <div class="city-pill">Sahiwal</div>
+          <div class="city-pill">Larkana</div>
+          <div class="city-pill">Dera Ghazi</div>
+          <div class="city-pill">Mirpur AJK</div>
+          <div class="city-pill">Zhob</div>
+          <div class="city-pill">+ All Areas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-label">Real Customers, Real Love</div>
+    <h2 class="section-title">WHAT PAKISTAN <span class="outline">SAYS</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">TRENDORA ne meri puri shopping experience badal di! Products quality mein lajawab hain aur delivery Karachi mein sirf 2 din mein aa gayi. Bilkul sahi jagah se order kiya!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SA</div>
+          <div>
+            <div class="testi-name">Sana Ahmed</div>
+            <div class="testi-city">📍 Karachi</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Amazing experience! Ordered sneakers and a hoodie — both arrived perfectly packaged. COD option is a lifesaver. Will definitely shop again from Trendora.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name">Ali Kamran</div>
+            <div class="testi-city">📍 Lahore</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Mujhe nahi pata tha k Gilgit tak bhi delivery hoti hai. TRENDORA ne bheja aur 6 din mein ghar pahunch gaya. Best online store in Pakistan — hands down!</p>
+        <div class="testi-author">
+          <div class="testi-avatar">FH</div>
+          <div>
+            <div class="testi-name">Fatima Hussain</div>
+            <div class="testi-city">📍 Gilgit</div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" id="contact">
+    <div class="section-label">Stay in the Loop</div>
+    <h2 class="section-title">GET <span class="outline">EXCLUSIVE</span> DEALS</h2>
+    <p>Subscribe to our newsletter and be the first to know about flash sales, new arrivals & special discounts — only for Pakistan.</p>
+    <div class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Enter your email address"/>
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">TREND<span>ORA</span></a>
+        <p>Pakistan's fastest-growing online product store. We bring you the best trending products delivered right to your doorstep — anywhere in Pakistan.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#">f</a>
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">tw</a>
+          <a class="social-btn" href="#">yt</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Sale</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Returns & Exchange</a></li>
+          <li><a href="#">Delivery Policy</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📞 0311-TRENDORA</a></li>
+          <li><a href="#">📧 hello@trendora.pk</a></li>
+          <li><a href="#">🕐 Mon–Sat: 9AM–9PM</a></li>
+          <li><a href="#">🇵🇰 Serving Pakistan Only</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>TRENDORA</span>. All rights reserved. Made with ❤️ for Pakistan.</div>
+      <div class="footer-payment">
+        <span style="font-size:0.65rem; color:var(--muted); margin-right:8px; letter-spacing:1px; text-transform:uppercase;">Pay via:</span>
+        <div class="payment-chip">COD</div>
+        <div class="payment-chip">JazzCash</div>
+        <div class="payment-chip">EasyPaisa</div>
+        <div class="payment-chip">Bank Transfer</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top = e.clientY + 'px';
+      }, 60);
+    });
+    document.querySelectorAll('a, button, .cat-card, .product-card, .city-pill').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(2.5)';
+        ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+        ring.style.opacity = '0.3';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+        ring.style.transform = 'translate(-50%,-50%) scale(1)';
+        ring.style.opacity = '0.6';
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Filter tabs
+    function setFilter(btn) {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // Countdown timer
+    function startTimer() {
+      let totalSeconds = 8 * 3600 + 45 * 60;
+      setInterval(() => {
+        if (totalSeconds <= 0) return;
+        totalSeconds--;
+        const h = Math.floor(totalSeconds / 3600);
+        const m = Math.floor((totalSeconds % 3600) / 60);
+        const s = totalSeconds % 60;
+        document.getElementById('hours').textContent = String(h).padStart(2,'0');
+        document.getElementById('minutes').textContent = String(m).padStart(2,'0');
+        document.getElementById('seconds').textContent = String(s).padStart(2,'0');
+      }, 1000);
+    }
+    startTimer();
+  </script>
+</body>
+</html>
